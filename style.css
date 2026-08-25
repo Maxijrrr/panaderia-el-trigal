@@ -1,15 +1,49 @@
-.tarjeta img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 8px 8px 0 0; /* redondea solo las esquinas superiores */
+/* --- RESET BÁSICO --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
+body {
+  background-color: #d97706;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* --- ENCABEZADO --- */
+header {
+  background-color: #3e2723; /* Café oscuro de panadería */
+  padding: 30px 20px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.titulo {
+  color: #ffffff;
+  font-family: "Georgia", "Times New Roman", serif;
+  font-size: 2.6rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitulo {
+  color: #fbbf24; /* Tono dorado/trigo suave */
+  font-size: 1rem;
+  font-style: italic;
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+
+/* --- CATÁLOGO DE TARJETAS (RESPONSIVE) --- */
 .contenedor-tarjetas {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 20px;
   padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .tarjeta {
@@ -18,4 +52,138 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   padding: 15px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px 8px 0 0;
+}
+
+.tarjeta h3 {
+  margin-top: 12px;
+}
+
+.tarjeta .precio {
+  font-weight: bold;
+  color: #b45309;
+  margin: 6px 0;
+}
+
+.tarjeta .descripcion {
+  font-size: 0.85rem;
+  color: #555555;
+  line-height: 1.4;
+}
+
+/* --- FORMULARIO DE CONTACTO --- */
+section h2 {
+  text-align: center;
+  color: #ffffff;
+  margin-top: 40px;
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+}
+
+#formulario-contacto {
+  background-color: #ffffff;
+  width: 90%;          /* En celular ocupa el 90% */
+  max-width: 500px;    /* En pantalla grande no pasa de 500px */
+  margin: 20px auto 40px;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+#formulario-contacto label {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #444;
+  margin-top: 14px;
+  margin-bottom: 6px;
+}
+
+#formulario-contacto input,
+#formulario-contacto select,
+#formulario-contacto textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #dcdfe6;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#formulario-contacto input:focus,
+#formulario-contacto select:focus,
+#formulario-contacto textarea:focus {
+  outline: none;
+  border-color: #d97706;
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15);
+}
+
+#formulario-contacto textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.error {
+  color: #e53e3e;
+  font-size: 0.8rem;
+  margin-top: 4px;
+  min-height: 16px;
+}
+
+#formulario-contacto button {
+  margin-top: 20px;
+  padding: 12px;
+  background-color: #d97706;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+#formulario-contacto button:hover {
+  background-color: #b45309;
+}
+
+#formulario-contacto button:active {
+  transform: scale(0.98);
+}
+
+/* --- PIE DE PÁGINA --- */
+footer {
+  background-color: #3e2723;
+  color: #ffffff;
+  text-align: center;
+  padding: 16px;
+  font-size: 0.85rem;
+}
+
+/* --- AJUSTES EXCLUSIVOS PARA PANTALLAS DE CELULAR (< 600PX) --- */
+@media (max-width: 600px) {
+  .titulo {
+    font-size: 1.8rem; /* Evita que el título se corte o desborde */
+    letter-spacing: 1px;
+  }
+
+  .contenedor-tarjetas {
+    grid-template-columns: 1fr; /* Coloca una sola tarjeta por fila */
+    padding: 12px;
+  }
+
+  #formulario-contacto {
+    width: 95%;
+    padding: 20px 15px; /* Aprovecha mejor el espacio interior */
+  }
 }
